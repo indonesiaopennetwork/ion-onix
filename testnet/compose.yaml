@@ -75,7 +75,7 @@ services:
     
   sandbox-bap:
     container_name: sandbox-bap
-    image: fidedocker/sandbox-2.0:latest
+    image: ionregistry/beckn-sandbox-2.0:latest
     platform: linux/amd64
     environment:
       - NODE_ENV=production
