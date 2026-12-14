@@ -15,6 +15,6 @@ routingRules:
   - version: "2.0.0"
     targetType: "url"
     target:
-      url: "https://discover.staging.ion.id/beckn"
+      url: "https://discover.staging.ion.id/receiver"
     endpoints:
       - discover
