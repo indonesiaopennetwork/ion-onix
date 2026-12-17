@@ -23,11 +23,10 @@ fi
 
 if [[ "$ENVIRONMENT" == "production" ]]; then
   NETWORK_ID="ion.id/prod"
-  # TODO: Change this to https://netcol.ion.id once the production endpoint is active.
-  NETCOL_ENDPOINT="https://netcol.staging.ion.id"
+  NETCOL_ENDPOINT="https://netcol-prod.ion.id"
 else
   NETWORK_ID="ion.id/staging"
-  NETCOL_ENDPOINT="https://netcol.staging.ion.id"
+  NETCOL_ENDPOINT="https://netcol-staging.ion.id"
 fi
 
 replace_placeholders() {

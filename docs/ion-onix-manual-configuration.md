@@ -98,7 +98,7 @@ ION has currently three networks (environments). The following are the NETWORK_I
 To enable ION Observability, you need to do the following 
 1. See the bapONIX or bppONIX folders for sample configurations
 2. Create a container from the `otel/opentelemetry-collector-contrib:latest` image.
-3. Create a config file say in the otel-collector-bap folder under config. Set the network collector endpoint to the ION network collector endpoint (currently `https://netcol.staging.ion.id` for both the BAP and the BPP)
+3. Create a config file say in the otel-collector-bap folder under config. Set the network collector endpoint to the ION network collector endpoint (currently `https://netcol-staging.ion.id` for `ion.id/staging` NPs and `https://netcol-prod.ion.id` for `ion.id/prod` NPs. This is same for both BAP and BPP)
 4. Configure otelsetup plugin in the BAP/BPP config file with config similar to the one below
 5. The fields that need to be sent are configured in the audit-fields.yaml file. 
 

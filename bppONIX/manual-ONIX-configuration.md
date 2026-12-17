@@ -20,6 +20,7 @@ First, copy `../common/sample-configs/local-simple-bpp-sample.yaml` to `config/l
 
 | Attribute path | Value |
 | --- | --- |
-| `exporters.otlp_http/collector-network.endpoint` | `https://netcol.staging.ion.id` for staging and production |
+| `exporters.otlp_http/collector-network.endpoint` | `https://netcol-staging.ion.id` for  `ion.id/staging` NPs |
+| `exporters.otlp_http/collector-network.endpoint` | `https://netcol-prod.ion.id` for `ion.id/prod` NPs |
 
-The production collector currently uses the staging endpoint because `https://netcol.ion.id` is not yet active.
+
