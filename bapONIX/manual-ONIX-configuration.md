@@ -20,6 +20,5 @@ First, copy `../common/sample-configs/local-simple-bap-sample.yaml` to `config/l
 
 | Attribute path | Value |
 | --- | --- |
-| `exporters.otlp_http/collector-network.endpoint` | `https://netcol.staging.ion.id` for staging and production |
-
-The production collector currently uses the staging endpoint because `https://netcol.ion.id` is not yet active.
+| `exporters.otlp_http/collector-network.endpoint` | `https://netcol-staging.ion.id` for `ion.id/staging` NPs|
+| `exporters.otlp_http/collector-network.endpoint` | `https://netcol-prod.ion.id` for `ion.id/prod` NPs |
