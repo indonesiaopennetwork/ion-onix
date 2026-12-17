@@ -193,6 +193,14 @@ docker compose down
 
 ---
 
+## Notes
+1. By default the observability is commented out in Testnet. To enable it, 
+  1. uncomment the otel-collector-bap and otel-collector-bpp in compose.yaml
+  2. uncomment the otelsetup plugin in local-simple-bap.yaml and local-simple-bpp.yaml
+
+
+---
+
 ## License
 
 This project is part of the Indonesia Open Network ecosystem. Refer to the root repository for license details.
