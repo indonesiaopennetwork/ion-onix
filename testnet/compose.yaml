@@ -56,6 +56,26 @@ services:
       - ./schemas:/app/schemas
     command: [ "./server", "--config=/app/config/local-simple-bap.yaml" ]
 
+  otel-collector-bap:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: otel-collector-bap
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ./config/otel-collector-bap/config.yaml:/etc/otel/config.yaml:ro
+    networks:
+      - beckn_network
+    restart: unless-stopped    
+
+  otel-collector-bpp:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: otel-collector-bpp
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ./config/otel-collector-bpp/config.yaml:/etc/otel/config.yaml:ro
+    networks:
+      - beckn_network
+    restart: unless-stopped
+
   onix-bpp:
     image: fidedocker/onix-adapter:latest
     container_name: onix-bpp
