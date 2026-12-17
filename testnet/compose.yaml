@@ -51,30 +51,31 @@ services:
     environment:
       CONFIG_FILE: "/app/config/local-simple-bap.yaml"
       REDIS_ADDR: redis:6379
+      OTEL_EXPORTER_OTLP_INSECURE: true
     volumes:
       - ./config:/app/config
       - ./schemas:/app/schemas
     command: [ "./server", "--config=/app/config/local-simple-bap.yaml" ]
 
-  otel-collector-bap:
-    image: otel/opentelemetry-collector-contrib:latest
-    container_name: otel-collector-bap
-    command: ["--config=/etc/otel/config.yaml"]
-    volumes:
-      - ./config/otel-collector-bap/config.yaml:/etc/otel/config.yaml:ro
-    networks:
-      - beckn_network
-    restart: unless-stopped    
+  # otel-collector-bap:
+  #   image: otel/opentelemetry-collector-contrib:latest
+  #   container_name: otel-collector-bap
+  #   command: ["--config=/etc/otel/config.yaml"]
+  #   volumes:
+  #     - ./config/otel-collector-bap/config.yaml:/etc/otel/config.yaml:ro
+  #   networks:
+  #     - beckn_network
+  #   restart: unless-stopped    
 
-  otel-collector-bpp:
-    image: otel/opentelemetry-collector-contrib:latest
-    container_name: otel-collector-bpp
-    command: ["--config=/etc/otel/config.yaml"]
-    volumes:
-      - ./config/otel-collector-bpp/config.yaml:/etc/otel/config.yaml:ro
-    networks:
-      - beckn_network
-    restart: unless-stopped
+  # otel-collector-bpp:
+  #   image: otel/opentelemetry-collector-contrib:latest
+  #   container_name: otel-collector-bpp
+  #   command: ["--config=/etc/otel/config.yaml"]
+  #   volumes:
+  #     - ./config/otel-collector-bpp/config.yaml:/etc/otel/config.yaml:ro
+  #   networks:
+  #     - beckn_network
+  #   restart: unless-stopped
 
   onix-bpp:
     image: fidedocker/onix-adapter:latest
@@ -87,6 +88,7 @@ services:
     environment:
       CONFIG_FILE: "/app/config/local-simple-bpp.yaml"
       REDIS_ADDR: redis:6379
+      OTEL_EXPORTER_OTLP_INSECURE: true
     volumes:
       - ./config:/app/config
       - ./schemas:/app/schemas
