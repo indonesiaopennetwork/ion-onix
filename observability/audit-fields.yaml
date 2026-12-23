@@ -34,7 +34,7 @@ maskRules:
   - keys: [phone, telephone, mobile, supportPhone, providerPhone]
     pattern: phone
 
-  - keys: [displayName, fullName, accountHolderName]
+  - keys: [displayName, fullName, accountHolderName, contact.name, participants.descriptor.name]
     pattern: sensitive
 
   - keys: [accountNumber, vpa]
