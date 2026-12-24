@@ -1,0 +1,268 @@
+# ONIX audit payload masking.
+# In full mode, ONIX applies masks and emits the entire payload.
+# In selective mode, ONIX also drops unselected fields.
+mode: full
+
+patterns:
+  email: {maskType: replace, mask: "***@***.***"}
+  phone: {maskType: last4}
+  account: {maskType: last4}
+  sensitive: {maskType: replace, mask: "[REDACTED]"}
+
+# Plain keys match at any depth. Dotted rules match complete suffixes
+# on scalar leaves and scalar array elements. ONIX omits array indices.
+maskRules:
+  - pattern: email
+    keys: [email, emailAddress, supportEmail, providerEmail]
+
+  - pattern: phone
+    keys: [phone, telephone, mobile, supportPhone, providerPhone, alternatePhone]
+
+  - pattern: account
+    keys: [accountNumber, vpa]
+
+  - pattern: sensitive
+    keys:
+      # Identifying field names.
+      - accountHolderName
+      - deliveryOtp
+      - displayName
+      - extendedAddress
+      - fullName
+      - paidAt
+      - paymentURL
+      - recipientPhone
+      - selfPickupCode
+      - streetAddress
+      - txnRef
+
+      # Context-specific fields.
+      - access.credentialReference
+      - actions.description
+      - address.addressCountry
+      - address.addressLocality
+      - address.addressRegion
+      - address.postalCode
+      - addressDetail.addressLocality
+      - addressDetail.addressRegion
+      - addressDetail.blockUnit
+      - addressDetail.kecamatan
+      - addressDetail.kelurahan
+      - addressDetail.rt
+      - addressDetail.rw
+      - ageVerification.evidence.label
+      - ageVerification.failureReason
+      - ageVerification.method
+      - ageVerification.verifiedAt
+      - ageVerification.verifiedByAgentId
+      - agent.id
+      - agent.name
+      - agent.photo
+      - alerts.evidenceDocumentReferences
+      - alerts.summary
+      - assignments.participantId
+      - attempts.proofReference
+      - authorization.reference
+      - billingAddress.addressCountry
+      - billingAddress.addressLocality
+      - billingAddress.addressRegion
+      - billingAddress.blockUnit
+      - billingAddress.desaKelurahan
+      - billingAddress.desaKelurahanCode
+      - billingAddress.gpsAccuracyMeters
+      - billingAddress.kabupatenKotaCode
+      - billingAddress.kecamatan
+      - billingAddress.kecamatanCode
+      - billingAddress.landmark
+      - billingAddress.postalCode
+      - billingAddress.provinsiCode
+      - billingAddress.receiverInstructions
+      - billingAddress.rt
+      - billingAddress.rw
+      - businessRegistration.nikNumber
+      - businessRegistration.npwp
+      - buyerBusinessRegistration.nikNumber
+      - buyerBusinessRegistration.npwp
+      - cases.evidenceDocumentReferences
+      - categoryLicenses.licenseNumber
+      - certificateOfOrigin.documentReference
+      - commercialInvoice.documentReference
+      - commitmentAttributes.specialInstructions
+      - contact.name
+      - contactDetailsConsumerCare.name
+      - contractAttributes.buyerInstructions
+      - credentials.credentialNumber
+      - credentials.evidenceDocumentReference
+      - credentials.url
+      - currentRouteGeometry.bbox
+      - currentRouteGeometry.coordinates
+      - customsBrokerLicence.number
+      - decision.reason
+      - dispute.description
+      - driverLicence.number
+      - error.message
+      - events.evidenceDocumentReferences
+      - events.summary
+      - evidence.url
+      - geo.bbox
+      - geo.coordinates
+      - geometry.bbox
+      - gift.recipientName
+      - handoverAttempts.proofReference
+      - importLicence.documentReference
+      - importLicence.licenceNumber
+      - installationScheduling.notes
+      - intent.spatial.geometry.coordinates
+      - intent.textSearch
+      - invoice.invoiceUrl
+      - invoicePreferences.companyName
+      - ionAddressAttributes.addressCountry
+      - ionAddressAttributes.addressLocality
+      - ionAddressAttributes.addressRegion
+      - ionAddressAttributes.blockUnit
+      - ionAddressAttributes.desaKelurahan
+      - ionAddressAttributes.desaKelurahanCode
+      - ionAddressAttributes.gpsAccuracyMeters
+      - ionAddressAttributes.kabupatenKotaCode
+      - ionAddressAttributes.kecamatan
+      - ionAddressAttributes.kecamatanCode
+      - ionAddressAttributes.landmark
+      - ionAddressAttributes.postalCode
+      - ionAddressAttributes.provinsiCode
+      - ionAddressAttributes.receiverInstructions
+      - ionAddressAttributes.rt
+      - ionAddressAttributes.rw
+      - location.bbox
+      - location.coordinates
+      - measurements.evidenceDocumentReference
+      - media.id
+      - media.textHint
+      - media.url
+      - organization.name
+      - participants.descriptor.docs.url
+      - participants.descriptor.longDesc
+      - participants.descriptor.mediaFile.uri
+      - participants.descriptor.name
+      - participants.descriptor.shortDesc
+      - participants.descriptor.thumbnailImage
+      - participants.id
+      - paymentDeclaration.gatewayRef
+      - performanceAttributes.agentBadgeNumber
+      - performanceAttributes.deliveryInstructions
+      - performanceAttributes.proofOfDelivery
+      - performanceAttributes.trackingNumber
+      - performanceAttributes.trackingUrl
+      - permits.documentReference
+      - person.age
+      - person.id
+      - person.name
+      - proof.url
+      - proofs.capturedByParticipantId
+      - proofs.documentReference
+      - raisedAgainst.partyId
+      - raisedBy.partyId
+      - reason.docs.url
+      - reason.longDesc
+      - reason.mediaFile.uri
+      - reason.name
+      - reason.shortDesc
+      - refundEvents.reason
+      - returnQcDetails.evidence.label
+      - returnQcDetails.notes
+      - settlementAccounts.accountName
+      - settlementAttributes.gatewayRef
+      - shippersDeclaration.documentReference
+      - snapshot.assignedParticipantId
+      - stops.instructions
+      - support.descriptor.docs.url
+      - support.descriptor.longDesc
+      - support.descriptor.mediaFile.uri
+      - support.descriptor.name
+      - support.descriptor.shortDesc
+      - supportAttributes.description
+      - supportAttributes.explanation
+      - sustainability.evidenceDocumentReferences
+      - target.descriptor.name
+      - target.id
+      - taxId.value
+      - tracking.url
+      - trackingAttributes.endpointOwnerParticipantId
+      - vehicle.registrationNumber
+      - worksFor.name
+
+      # Full redaction here takes precedence over the general phone mask.
+      - message.contract.participants.participantAttributes.contact.alternatePhone
+      - message.contract.participants.participantAttributes.contact.phone
+      - message.contract.performance.performanceAttributes.agent.phone
+      - message.contract.performance.performanceAttributes.deliveryDetails.contact.phone
+      - message.support.channels.phone
+
+# pathOverrides — use sparingly. Prefer maskRules for scalar fields.
+# Use an exact override to replace an entire object or collection when a
+# global key rule would also mask values outside the intended scope.
+pathOverrides:
+  - {path: message.catalogs.offers.addOns.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.offers.offerAttributes.codTerms.paymentDeclaration.methodDetail, pattern: sensitive}
+  - {path: message.catalogs.offers.offerAttributes.eligibleRegion.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.offers.provider.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.offers.provider.providerAttributes.providerLocations.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.offers.provider.providerAttributes.serviceCoverage.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.offers.provider.providerAttributes.serviceabilityByCategory.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.provider.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.provider.providerAttributes.providerLocations.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.provider.providerAttributes.serviceCoverage.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.provider.providerAttributes.serviceabilityByCategory.geo.geometries, pattern: sensitive}
+  - {path: message.catalogs.resources.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.contract.commitments.offer.addOns.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.contract.commitments.offer.offerAttributes.codTerms.paymentDeclaration.methodDetail, pattern: sensitive}
+  - {path: message.contract.commitments.offer.offerAttributes.eligibleRegion.geo.geometries, pattern: sensitive}
+  - {path: message.contract.commitments.offer.provider.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.contract.commitments.offer.provider.providerAttributes.providerLocations.geo.geometries, pattern: sensitive}
+  - {path: message.contract.commitments.offer.provider.providerAttributes.serviceCoverage.geo.geometries, pattern: sensitive}
+  - {path: message.contract.commitments.offer.provider.providerAttributes.serviceabilityByCategory.geo.geometries, pattern: sensitive}
+  - {path: message.contract.commitments.resources.resource.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.contract.participants.participantAttributes.organization.address, pattern: sensitive}
+  - {path: message.contract.participants.participantAttributes.person.address, pattern: sensitive}
+  - {path: message.contract.participants.participantAttributes.person.worksFor.address, pattern: sensitive}
+  - {path: message.contract.performance.performanceAttributes.ageVerification.evidence, pattern: sensitive}
+  - {path: message.contract.performance.performanceAttributes.deliveryDetails.address, pattern: sensitive}
+  - {path: message.contract.performance.performanceAttributes.route.stops.location.geo.geometries, pattern: sensitive}
+  - {path: message.contract.performance.performanceAttributes.stops.location.address, pattern: sensitive}
+  - {path: message.contract.performance.performanceAttributes.stops.location.geo.geometries, pattern: sensitive}
+  - {path: message.contract.performance.performanceAttributes.stops.location.ionAddressAttributes, pattern: sensitive}
+  - {path: message.contract.settlements.settlementAttributes.methodDetail, pattern: sensitive}
+  - {path: message.contracts.commitments.offer.addOns.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.commitments.offer.offerAttributes.codTerms.paymentDeclaration.methodDetail, pattern: sensitive}
+  - {path: message.contracts.commitments.offer.offerAttributes.eligibleRegion.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.commitments.offer.provider.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.commitments.offer.provider.providerAttributes.providerLocations.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.commitments.offer.provider.providerAttributes.serviceCoverage.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.commitments.offer.provider.providerAttributes.serviceabilityByCategory.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.commitments.resources.resource.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.participants.participantAttributes.organization.address, pattern: sensitive}
+  - {path: message.contracts.participants.participantAttributes.person.address, pattern: sensitive}
+  - {path: message.contracts.participants.participantAttributes.person.worksFor.address, pattern: sensitive}
+  - {path: message.contracts.performance.performanceAttributes.route.stops.location.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.performance.performanceAttributes.stops.location.geo.geometries, pattern: sensitive}
+  - {path: message.contracts.settlements.settlementAttributes.methodDetail, pattern: sensitive}
+  - {path: message.intent.spatial.geometry.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.offer.addOns.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.offer.offerAttributes.codTerms.paymentDeclaration.methodDetail, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.offer.offerAttributes.eligibleRegion.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.offer.provider.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.offer.provider.providerAttributes.providerLocations.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.offer.provider.providerAttributes.serviceCoverage.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.offer.provider.providerAttributes.serviceabilityByCategory.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.commitments.resources.resource.resourceAttributes.availableAt.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.participants.participantAttributes.organization.address, pattern: sensitive}
+  - {path: message.tracking.contract.participants.participantAttributes.person.address, pattern: sensitive}
+  - {path: message.tracking.contract.participants.participantAttributes.person.worksFor.address, pattern: sensitive}
+  - {path: message.tracking.contract.performance.performanceAttributes.route.stops.location.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.performance.performanceAttributes.stops.location.geo.geometries, pattern: sensitive}
+  - {path: message.tracking.contract.settlements.settlementAttributes.methodDetail, pattern: sensitive}
+  - {path: message.tracking.trackingAttributes.currentRouteGeometry.geometries, pattern: sensitive}
+  - {path: message.tracking.trackingAttributes.snapshot.location.geometries, pattern: sensitive}
+
+# Field selection applies in selective mode only.
+selectedFields:
+  default: [context, message]
